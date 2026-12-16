@@ -1,0 +1,6 @@
+mp-api>=0.41
+matminer>=0.9
+pymatgen>=2024.1
+scikit-learn>=1.4
+pandas>=2.0
+matplotlib>=3.8

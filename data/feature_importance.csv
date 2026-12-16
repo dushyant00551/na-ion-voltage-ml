@@ -1,0 +1,13 @@
+feature,importance
+MagpieData mean CovalentRadius,0.198
+MagpieData mean Electronegativity,0.0856
+MagpieData maximum AtomicWeight,0.0321
+MagpieData maximum Number,0.0315
+MagpieData mean MeltingT,0.0259
+MagpieData avg_dev MeltingT,0.0199
+MagpieData avg_dev Column,0.0152
+MagpieData avg_dev CovalentRadius,0.0146
+MagpieData mean GSvolume_pa,0.0123
+MagpieData range NdValence,0.0118
+MagpieData avg_dev NUnfilled,0.0112
+MagpieData maximum NdValence,0.0099
