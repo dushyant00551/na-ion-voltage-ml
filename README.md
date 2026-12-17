@@ -3,6 +3,11 @@
 Can you predict the average voltage of a sodium insertion electrode knowing only its
 chemical formula — no crystal structure, no DFT calculation of your own?
 
+> **Result at a glance** — a random forest on 132 composition descriptors predicts average
+> voltage to **0.546 V MAE** (R² 0.60) on host frameworks it has never seen, against a
+> 0.956 V mean baseline. A measured **0.22 V floor** comes from polymorphs: identical
+> formulas with different structures and different voltages.
+
 ## Data
 
 | | |
