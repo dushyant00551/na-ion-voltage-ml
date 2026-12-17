@@ -15,7 +15,7 @@ chemical formula — no crystal structure, no DFT calculation of your own?
 | Source | Materials Project, every sodium insertion electrode (`working_ion = Na`) |
 | Downloaded | 416 entries, December 2026 |
 | After cleaning | **398 electrodes, 306 distinct host frameworks** |
-| Target | `average_voltage`, 0.05 – 7.51 V (mean 3.09, sd 1.19) |
+| Target | `average_voltage`, 0.05 – 7.51 V (mean 3.16, sd 1.19) |
 | Features | 132 Magpie element statistics from matminer, computed from `formula_discharge` |
 
 ![Average voltage across 398 sodium insertion electrodes.](figures/01_voltage_distribution.png)
@@ -129,6 +129,12 @@ and looks like a DFT artifact rather than a material.
 - No new DFT calculations were run here.
 - The model ranks candidates; it does not decide which to synthesise.
 
+## Walkthrough
+
+`notebooks/na_ion_voltage_walkthrough.ipynb` steps through the whole analysis — cleaning,
+descriptors, both validation schemes, feature importance and the polymorph floor — with the
+output of each step visible.
+
 ## Reproducing
 
 ```bash
@@ -143,6 +149,7 @@ python src/figures.py
 ## Files
 
 ```
+notebooks/         a step-by-step walkthrough of the analysis
 src/download.py    Materials Project query
 src/featurise.py   cleaning rules and Magpie features
 src/model.py       both validation schemes, model comparison, error analysis
