@@ -12,12 +12,14 @@ from featurise import FEATURE_LABELS
 
 SEED = 42
 
-def sc(y, p):
+def sc(y: np.ndarray, p: np.ndarray) -> dict[str, float]:
+    """Mean absolute error, root mean squared error and R2 for one set of predictions."""
     return {"MAE": float(mean_absolute_error(y, p)),
             "RMSE": float(np.sqrt(mean_squared_error(y, p))),
             "R2": float(r2_score(y, p))}
 
-def models():
+def models() -> dict:
+    """The models compared, from a mean baseline up to tree ensembles."""
     return {
         "Mean baseline":     DummyRegressor(strategy="mean"),
         "Ridge regression":  make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 4, 15))),
@@ -25,7 +27,8 @@ def models():
         "Gradient boosting": GradientBoostingRegressor(random_state=SEED),
     }
 
-def main():
+def main() -> None:
+    """Run both validation schemes, write results.json and the largest errors."""
     df = pd.read_csv("data/na_features.csv")
     X, y = df[FEATURE_LABELS].values, df["average_voltage"].values
     g = df["group"].values

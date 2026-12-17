@@ -11,10 +11,12 @@ C = {"a": "#4C72B0", "b": "#DD8452", "ref": "#555555"}
 plt.rcParams.update({"figure.dpi": 150, "font.size": 9, "axes.grid": True,
                      "grid.alpha": 0.25, "axes.spines.top": False, "axes.spines.right": False})
 
-def short(s):
+def short(s: str) -> str:
+    """Trim the Magpie prefix so feature names fit on a chart axis."""
     return s.replace("MagpieData ", "").replace("mean ", "mean ").replace("avg_dev ", "spread ")
 
-def main():
+def main() -> None:
+    """Write the four figures and the permutation-importance table."""
     df = pd.read_csv("data/na_features.csv")
     X, y, g = df[FEATURE_LABELS].values, df["average_voltage"].values, df["group"].values
     res = json.load(open("data/results.json"))

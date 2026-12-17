@@ -5,7 +5,7 @@ from pymatgen.core import Composition
 from matminer.featurizers.composition import ElementProperty
 warnings.filterwarnings("ignore")
 
-def clean(df):
+def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Every exclusion has a physical reason, recorded here."""
     log = []
     n0 = len(df)
@@ -27,7 +27,12 @@ def clean(df):
     print(f"  kept {len(df)} of {n0}")
     return df.reset_index(drop=True)
 
-def build(csv_in="data/na_electrodes.csv", csv_out="data/na_features.csv"):
+def build(csv_in: str = "data/na_electrodes.csv",
+          csv_out: str = "data/na_features.csv") -> tuple[pd.DataFrame, list[str]]:
+    """Clean the raw electrode table and append Magpie composition descriptors.
+
+    Returns the featurised frame and the list of Magpie feature column names.
+    """
     df = pd.read_csv(csv_in)
     df = clean(df)
     df["composition"] = df["formula_discharge"].map(Composition)

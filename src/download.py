@@ -10,7 +10,8 @@ from pymatgen.core import Element
 FIELDS = ["id_discharge", "framework_formula", "formula_discharge", "average_voltage",
           "capacity_grav", "max_delta_volume", "stability_discharge"]
 
-def main(out="data/na_electrodes.csv"):
+def main(out: str = "data/na_electrodes.csv") -> None:
+    """Query every sodium insertion electrode and write the raw table to CSV."""
     with MPRester(os.environ["MP_API_KEY"]) as mpr:
         docs = mpr.materials.insertion_electrodes.search(
             working_ion=Element("Na"), all_fields=False, fields=FIELDS)
