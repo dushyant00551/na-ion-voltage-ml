@@ -31,6 +31,11 @@ entries are grouped by reduced framework formula and a whole framework goes to o
 
 Both schemes are reported, so the size of the effect is visible rather than assumed.
 
+
+![Average voltage across 398 sodium insertion electrodes.](figures/01_voltage_distribution.png)
+
+*Average voltage across 398 sodium insertion electrodes.*
+
 ## Results
 
 | Model | Random MAE | Grouped MAE | Grouped RMSE | Grouped R² |
@@ -43,11 +48,24 @@ Both schemes are reported, so the size of the effect is visible rather than assu
 The random forest cuts the error roughly in half against predicting the mean, and explains
 60% of the variance on frameworks it has never seen.
 
+![Predicted against DFT voltage](figures/02_pred_vs_actual.png)
+
+*Predicted against DFT voltage, framework-grouped cross-validation.*
+
+![Random against grouped split](figures/03_split_comparison.png)
+
+*Grouping by host framework costs only 0.03 V here — few near-copies to leak.*
+
 **Grouping cost 0.03 V.** With 306 frameworks across 398 entries there are few near-copies,
 so the random split was not leaking much. That is a result, not an assumption: on a dataset
 with heavier framework repetition the same test would expose a much larger gap.
 
 ## What drives the prediction
+
+![Permutation importance on a held-out framework fold.](figures/04_feature_importance.png)
+
+*Permutation importance on a held-out framework fold.*
+
 
 Permutation importance on a held-out framework fold:
 
