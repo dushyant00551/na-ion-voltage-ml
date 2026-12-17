@@ -13,6 +13,10 @@ chemical formula — no crystal structure, no DFT calculation of your own?
 | Target | `average_voltage`, 0.05 – 7.51 V (mean 3.09, sd 1.19) |
 | Features | 132 Magpie element statistics from matminer, computed from `formula_discharge` |
 
+![Average voltage across 398 sodium insertion electrodes.](figures/01_voltage_distribution.png)
+
+*Average voltage across 398 sodium insertion electrodes.*
+
 ### What was removed, and why
 
 | Removed | Reason |
@@ -31,10 +35,6 @@ entries are grouped by reduced framework formula and a whole framework goes to o
 
 Both schemes are reported, so the size of the effect is visible rather than assumed.
 
-
-![Average voltage across 398 sodium insertion electrodes.](figures/01_voltage_distribution.png)
-
-*Average voltage across 398 sodium insertion electrodes.*
 
 ## Results
 
